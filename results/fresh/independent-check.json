@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "scenario_trials": 18000,
+  "estimates_checked": 90000,
+  "population_cubature_checks": 6,
+  "max_beta_difference": 3.219646771412954e-14,
+  "method": "Independent Cholesky-whitened SciPy least squares, deterministic input replay and Gaussian cubature; imports no runner."
+}

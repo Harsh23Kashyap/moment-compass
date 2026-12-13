@@ -1,0 +1,15 @@
+{
+  "status": "before registered Monte Carlo execution",
+  "protocol_commit": "9e4f0e7",
+  "runner_checker_commit": "d95b8feb310a2320c7ae711ce88ebb2b2b81dec8",
+  "preflight": "Separate manual arrays; analytic Gaussian moment/cubature identities checked without printing pseudo-target outcomes; no Monte Carlo cohort seeds used",
+  "sha256": {
+    "PROTOCOL.md": "7b6e5ace62b4f91fd466e7699b601920ab6b24d2c47b16a9c527a4b8ebd903ba",
+    "inputs/scenarios.json": "d2eb6221b98bae72a52da3bc800e8a1cf923ff52dfe27fa1dedc78333f90f691",
+    "requirements.txt": "8a1ff7c87e0b624415213e3652b974cfe92ac989b17c6cbec17a08d62afe5f72",
+    "analysis/check_study.py": "c0d7ea1dd56f82186d6d55f4f0daec8e719d7d0fa9ae7b1a1ce97a648eaca1a2",
+    "analysis/preflight.py": "5b0a8c77e186a18e9c452bfeae106c19be78bc3eb00ceb5b202b34b82a3068c6",
+    "analysis/run_study.py": "dc41c51a33ba49876f7f7f1d31b9d2a8bb5b9f055a4f300c909ea99a8f92dc13",
+    "analysis/summarize.py": "1884092f9709e03be1a69690e59891b80320b59061a7453c6d5df5bbbf53a01f"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "status": "both_independently_checked",
+  "scenario_trials_each": 18000,
+  "estimates_each": 90000,
+  "scientific_files": [
+    {
+      "file": "records.jsonl",
+      "sha256": "6d8861c7257a368c432c229ac68a4c9f7893a81b7277c6fcfa6c8efae2590659",
+      "byte_identical": true
+    },
+    {
+      "file": "population.json",
+      "sha256": "3d2ef34be947cb5e09f80878b1f567fc92f941ebc7d22c1b8a80b5fe4c2740f4",
+      "byte_identical": true
+    },
+    {
+      "file": "summary.json",
+      "sha256": "3b413b4e53a7353584f4f8b2f719630eb6832f6189dc59330f72901bbf342cee",
+      "byte_identical": true
+    },
+    {
+      "file": "COMPLETE.json",
+      "sha256": "346afb631d2efb1040cec3ac5b61369ce185875064e01397989981b012627b13",
+      "byte_identical": true
+    }
+  ],
+  "frozen_files_unchanged": true,
+  "checker_difference_first": 3.219646771412954e-14
+}

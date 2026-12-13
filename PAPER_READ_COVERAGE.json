@@ -1,0 +1,58 @@
+{
+  "paper": "Valid Inference with Imperfect Synthetic Data",
+  "url": "https://arxiv.org/abs/2508.06635v2",
+  "version": "v2,8October2025,NeurIPS2025",
+  "pages": 30,
+  "physical_layout_lines": 2162,
+  "read_intervals": [
+    [
+      1,
+      220
+    ],
+    [
+      221,
+      460
+    ],
+    [
+      461,
+      700
+    ],
+    [
+      701,
+      940
+    ],
+    [
+      941,
+      1180
+    ],
+    [
+      1181,
+      1420
+    ],
+    [
+      1421,
+      1800
+    ],
+    [
+      1550,
+      1680
+    ],
+    [
+      1801,
+      1980
+    ],
+    [
+      1981,
+      2162
+    ]
+  ],
+  "unread_intervals": [],
+  "full_read_complete": true,
+  "coverage": "Allmainsections1\u20136,limitations,references,appendicesA\u2013F,Algorithm1,all14figurecaptions,Table1,promptboxes",
+  "visual_pages": [
+    5
+  ],
+  "visual_limits": "Equation1 moment blocks visually checked onpage5. Graphpixelsnotdigitized; selectedfigurepixelsnotfullyaudited. Middletruncationin1421\u20131800wasfilledby1550\u20131680reread.",
+  "experiment": "None selected or run",
+  "code_acquired": false
+}
