@@ -1,19 +1,340 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Inspect how generation provenance changes auxiliary moment compatibility. A reproducible GMM study and browser-local CSV workbench."><title>Moment Compass — follow the generation route</title><link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script></head>
-<body>
-<a class="skip" href="#experiment">Skip to the experiment</a>
-<header><a class="brand" href="#">Moment Compass <span aria-hidden="true">↗</span></a><nav aria-label="Main"><a href="#experiment">Study</a><a href="#workbench">Try your data</a><a href="#method">Method</a><button id="text-size">Larger text</button><button id="theme" aria-pressed="false">Dark view</button></nav></header>
-<main>
-<section class="opening"><div><p class="eyebrow">A generation route is part of the data.</p><h1>Same estimator.<br>Different evidence.</h1><p class="lede">Synthetic records can look useful and still violate the moments an estimator relies on. Follow one controlled mismatch, then inspect a table of your own.</p><p id="finding" role="status">Loading the registered study…</p><a class="action" href="#experiment">Trace the mismatch <span aria-hidden="true">↓</span></a></div>
-<figure class="route-drawing"><svg viewBox="0 0 440 320" role="img" aria-labelledby="route-title route-desc"><title id="route-title">Two generation routes feeding one shared nuisance parameter</title><desc id="route-desc">Labeled records use the original route. Unlabeled records receive an additional shift. Sharing a synthetic mean parameter requires a common population zero; matching names alone does not provide it.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="currentColor"/></marker></defs><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M25 85H130Q160 85 180 115L230 160H310" marker-end="url(#arrow)"/><path d="M25 235H130Q160 235 180 205L230 160" marker-end="url(#arrow)"/><circle cx="344" cy="160" r="32"/><path d="M200 30V290" stroke-dasharray="3 8" opacity=".3"/></g><g fill="currentColor" font-family="Georgia,serif"><text x="22" y="52" font-size="23">Labeled</text><text x="22" y="272" font-size="23">Unlabeled</text><text x="329" y="169" font-size="28">η</text><text x="84" y="117" font-size="17">A₀</text><text x="80" y="211" font-size="17">A₀ + δ</text></g><circle cx="130" cy="235" r="7" fill="#9c4724"/><text x="255" y="225" font-size="14" fill="currentColor">One nuisance.</text><text x="255" y="245" font-size="14" fill="currentColor">Compatible moments?</text></svg><figcaption>Schematic of the deliberate mismatch. Not observed model output.</figcaption></figure></section>
-<section id="experiment" tabindex="-1"><div class="section-heading"><p class="eyebrow">01 / Registered simulation</p><h2>When more rows do not fix the route.</h2><p>18 authored Gaussian scenarios. 1,000 matched trials each. Five estimators, including real-data and proxy-only controls.</p></div>
-<div id="loading" role="status">Loading saved evidence…</div><button id="retry" hidden>Retry study</button>
-<div class="controls"><fieldset><legend>Labeled rows</legend><button data-n="32">32</button><button data-n="128">128</button><button data-n="512">512</button></fieldset><fieldset><legend>Synthetic correlation</legend><button data-rho="0">0 · uninformative</button><button data-rho="0.8">0.8 · correlated</button></fieldset><fieldset><legend>Unlabeled-only shift δ</legend><button data-delta="0">0</button><button data-delta="0.5">0.5</button><button data-delta="1">1</button></fieldset></div>
-<div class="evidence"><div><h3 id="scenario-title">Scenario</h3><p id="population"></p><figure id="coverage-chart" tabindex="0" aria-label="Coverage chart, horizontally scrollable on narrow screens"></figure><p class="small">Coverage is the share of nominal 95% intervals containing the true mean, 1. The oracle uses privileged population covariance.</p></div><div class="trial-view"><div class="trial-heading"><h3>Open a trial</h3><output id="trial-number" for="trial">1 / 1,000</output></div><label for="trial">Saved trial</label><input id="trial" type="range" min="0" max="999" value="0"><figure id="interval-chart" tabindex="0" aria-label="Saved trial intervals, horizontally scrollable on narrow screens"></figure><div class="actions"><button id="play">Sweep 20 saved trials</button><button id="reset">Reset trial</button><button id="note-button">Add note</button><button id="export">Export evidence</button></div><p id="export-status" role="status"></p><p class="small">A finite replay of saved estimates. No new simulation or model requests.</p></div></div>
-<details><summary>All five controls, numerical results and caveats</summary><div class="table-wrap" role="region" tabindex="0" aria-label="Estimator metrics, scroll horizontally"><table><caption id="metrics-caption">Scenario metrics</caption><thead><tr><th scope="col">Estimator</th><th scope="col">Bias</th><th scope="col">RMSE</th><th scope="col">Coverage</th><th scope="col">Mean interval width</th></tr></thead><tbody id="metrics"></tbody></table></div><p id="paired"></p><p>Alignment is an assumption control, not a new estimator. It still undercovers in some small samples. An uninformative synthetic channel can lose to the proxy-only control. Beating an intentionally mismatched route does not establish a general method improvement.</p></details>
-</section>
-<section id="workbench"><div class="section-heading"><p class="eyebrow">02 / Browser-local application</p><h2>Check a table before combining it.</h2><p>Paste labeled and auxiliary values, inspect stratum means, and calculate this scalar two-step estimator. Nothing is uploaded. A numerical result cannot establish that your generation routes are compatible.</p></div><details id="desk"><summary>Open the CSV workbench</summary><div class="workbench-grid"><div><label for="csv">Plain CSV, header S,Y,B,A · at most 5,000 rows</label><textarea id="csv" rows="9" spellcheck="false" placeholder="S,Y,B,A&#10;1,1.2,0.7,0.6&#10;0,,0.2,1.1"></textarea><p class="small">S is 1 for labeled rows, 0 otherwise. Y is required only when S=1. B and A are numeric auxiliary values. No quoted fields or expressions.</p><div class="actions"><button id="example">Load authored example</button><button id="calculate" class="primary">Calculate locally</button><button id="clear">Clear table</button></div></div><div><label for="labeled-route">Labeled generation route, for your memo</label><input id="labeled-route" value="original"><label for="unlabeled-route">Unlabeled generation route</label><input id="unlabeled-route" value="shifted"><div id="audit-result" role="status">No table calculated. Loading an example does not calculate it.</div><button id="export-audit" disabled>Export review memo</button><p class="small">Route names are owner-entered metadata. Matching strings do not prove equal populations. The interval assumes valid moments and adequate sample size.</p></div></div></details></section>
-<section id="method"><p class="eyebrow">03 / Evidence, not a guarantee</p><h2>The assumption is the point.</h2><details><summary>What this extends, and what it does not</summary><p>Byun, Gupta, Lipton, Childers and Wilder propose augmented GMM for inference using imperfect synthetic data. This is an independently authored mean-estimation special case of their final equations 1–5. The synthetic channel here is Gaussian, not generated text. The route mismatch deliberately violates shared auxiliary moment compatibility; it is not proof of a flaw in the paper’s empirical results.</p><p>The final paper already discusses asymptotic guarantees and extreme-low-data coverage. Neither warning is a novel finding here. The practical addition is a source-linked compatibility desk and a fully checked, analytically explained route diagnostic.</p></details><details><summary>Protocol, inference and fresh reproduction</summary><p id="reproduction"></p><p>First-step identity weight; second-step inverse uncentered residual second moment. No ridge, pseudoinverse or tuned weight. Nominal intervals use the correctly specified optimal-weight expression; the deliberately mismatched arm has no validity guarantee. Fixed counts use 10% labeled rows. Paired Monte Carlo intervals describe only the registered simulation design.</p><p id="primary-result"></p></details><details><summary>Sources, code and limitations</summary><p><a href="https://papers.nips.cc/paper_files/paper/2025/hash/ede6376c80b38796c688a77dce9fb227-Abstract-Conference.html">Valid Inference with Imperfect Synthetic Data — NeurIPS 2025</a> · <a href="https://github.com/Harsh23Kashyap/moment-compass">Protocol, code and all saved evidence</a> · <a href="https://www.zacharylipton.com/">Zachary Lipton</a></p><p>The full 40-page final was read. Supplementary code is stated to exist, but OpenReview access was blocked; no author implementation was acquired. This project does not reproduce the paper’s four social-science datasets, original models or benchmark scores. Common-route generation cost is unmeasured. Browser CSV calculations are descriptive and retain the original estimator’s assumptions.</p></details></section>
-</main><footer>Harsh Kashyap · Independent study. No affiliation or endorsement implied.</footer>
-<dialog id="note-dialog" aria-labelledby="note-heading"><form method="dialog"><h2 id="note-heading">Keep a review note</h2><p id="note-context"></p><label for="note">Observation or next check</label><textarea id="note" rows="5"></textarea><div class="actions"><button value="cancel">Cancel</button><button id="save-note" value="save">Save locally</button></div></form></dialog>
-</body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect how generation provenance changes auxiliary moment compatibility. A reproducible GMM study and browser-local CSV workbench."
+    />
+    <title>Moment Compass — follow the generation route</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23894124'/%3E%3Cpath d='M7 22L16 8l9 14M11 17h10' fill='none' stroke='%23f4efdf' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#experiment">Skip to the experiment</a>
+    <header>
+      <a class="brand" href="#"
+        >Moment Compass <span aria-hidden="true">↗</span></a
+      >
+      <nav aria-label="Main">
+        <a href="#experiment">Study</a><a href="#workbench">Try your data</a
+        ><a href="#method">Method</a
+        ><button id="text-size" aria-pressed="false">Larger text</button
+        ><button id="theme" aria-pressed="false">Dark view</button>
+      </nav>
+    </header>
+    <main>
+      <section class="opening">
+        <div>
+          <p class="eyebrow">A generation route is part of the data.</p>
+          <h1>A shifted route.<br />A biased estimate.</h1>
+          <p class="lede">
+            In this Gaussian study, shifting only the unlabeled records changes
+            the mean the estimator targets. Explore the saved trials, then
+            inspect a table of your own.
+          </p>
+          <p id="finding" role="status">Loading the registered study…</p>
+          <a class="action" href="#experiment"
+            >Trace the mismatch <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <figure class="route-drawing">
+          <svg
+            viewBox="0 0 440 320"
+            role="img"
+            aria-labelledby="route-title route-desc"
+          >
+            <title id="route-title">
+              Two generation routes feeding one shared nuisance parameter
+            </title>
+            <desc id="route-desc">
+              Labeled records use the original route. Unlabeled records receive
+              an additional shift. Sharing a synthetic mean parameter requires a
+              common population zero; matching names alone does not provide it.
+            </desc>
+            <defs>
+              <marker
+                id="arrow"
+                markerWidth="8"
+                markerHeight="8"
+                refX="6"
+                refY="3"
+                orient="auto"
+              >
+                <path d="M0 0L6 3L0 6" fill="none" stroke="currentColor" />
+              </marker>
+            </defs>
+            <g fill="none" stroke="currentColor" stroke-width="1.5">
+              <path
+                d="M25 85H130Q160 85 180 115L230 160H310"
+                marker-end="url(#arrow)"
+              />
+              <path
+                d="M25 235H130Q160 235 180 205L230 160"
+                marker-end="url(#arrow)"
+              />
+              <circle cx="344" cy="160" r="32" />
+              <path d="M200 30V290" stroke-dasharray="3 8" opacity=".3" />
+            </g>
+            <g fill="currentColor" font-family="Georgia,serif">
+              <text x="22" y="52" font-size="23">Labeled</text>
+              <text x="22" y="272" font-size="23">Unlabeled</text>
+              <text x="329" y="169" font-size="28">η</text>
+              <text x="84" y="117" font-size="17">A₀</text>
+              <text x="80" y="211" font-size="17">A₀ + δ</text>
+            </g>
+            <circle cx="130" cy="235" r="7" fill="#9c4724" />
+            <text x="255" y="225" font-size="14" fill="currentColor">
+              One nuisance.
+            </text>
+            <text x="255" y="245" font-size="14" fill="currentColor">
+              Compatible moments?
+            </text>
+          </svg>
+          <figcaption>
+            Schematic of the deliberate mismatch. Not observed model output.
+          </figcaption>
+        </figure>
+      </section>
+      <section id="experiment" tabindex="-1">
+        <div class="section-heading">
+          <p class="eyebrow">01 / Registered simulation</p>
+          <h2>More rows, the same mismatch.</h2>
+          <p>
+            18 authored Gaussian scenarios. 1,000 matched trials each. Five
+            estimators, including real-data and proxy-only controls.
+          </p>
+        </div>
+        <div id="loading" role="status">Loading saved evidence…</div>
+        <button id="retry" hidden>Retry study</button>
+        <div class="controls">
+          <fieldset>
+            <legend>Labeled rows</legend>
+            <button data-n="32">32</button><button data-n="128">128</button
+            ><button data-n="512">512</button>
+          </fieldset>
+          <fieldset>
+            <legend>Synthetic correlation</legend>
+            <button data-rho="0">0 · uninformative</button
+            ><button data-rho="0.8">0.8 · correlated</button>
+          </fieldset>
+          <fieldset>
+            <legend>Unlabeled-only shift δ</legend>
+            <button data-delta="0">0</button
+            ><button data-delta="0.5">0.5</button
+            ><button data-delta="1">1</button>
+          </fieldset>
+        </div>
+        <div class="evidence">
+          <div>
+            <h3 id="scenario-title">Scenario</h3>
+            <p id="population"></p>
+            <figure
+              id="coverage-chart"
+              tabindex="0"
+              aria-label="Coverage chart, horizontally scrollable on narrow screens"
+            ></figure>
+            <p class="small">
+              Pan the chart horizontally on smaller screens. Coverage is the
+              share of nominal 95% intervals containing the true mean, 1. The
+              oracle uses privileged population covariance.
+            </p>
+          </div>
+          <div class="trial-view">
+            <div class="trial-heading">
+              <h3>Open a trial</h3>
+              <output id="trial-number" for="trial">1 / 1,000</output>
+            </div>
+            <label for="trial">Saved trial</label
+            ><input id="trial" type="range" min="0" max="999" value="0" />
+            <div class="actions trial-steps">
+              <button id="previous-trial">Previous trial</button
+              ><button id="next-trial">Next trial</button>
+            </div>
+            <figure
+              id="interval-chart"
+              tabindex="0"
+              aria-label="Saved trial intervals, horizontally scrollable on narrow screens"
+            ></figure>
+            <div class="actions">
+              <button id="play">Sweep 20 saved trials</button
+              ><button id="reset">Reset trial</button
+              ><button id="note-button">Add note</button
+              ><button id="export">Export evidence</button>
+            </div>
+            <p id="export-status" role="status"></p>
+            <p class="small">
+              Pan the intervals on smaller screens. Replay stops after 20 saved
+              trials or when this panel leaves the screen. No new simulation or
+              model requests.
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>All five controls, numerical results and caveats</summary>
+          <div
+            class="table-wrap"
+            role="region"
+            tabindex="0"
+            aria-label="Estimator metrics, scroll horizontally"
+          >
+            <table>
+              <caption id="metrics-caption">
+                Scenario metrics
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Estimator</th>
+                  <th scope="col">Bias</th>
+                  <th scope="col">RMSE</th>
+                  <th scope="col">Coverage</th>
+                  <th scope="col">Mean interval width</th>
+                </tr>
+              </thead>
+              <tbody id="metrics"></tbody>
+            </table>
+          </div>
+          <p id="paired"></p>
+          <p>
+            Alignment is an assumption control, not a new estimator. It still
+            undercovers in some small samples. An uninformative synthetic
+            channel can lose to the proxy-only control. Beating an intentionally
+            mismatched route does not establish a general method improvement.
+          </p>
+        </details>
+      </section>
+      <section id="workbench">
+        <div class="section-heading">
+          <p class="eyebrow">02 / Browser-local application</p>
+          <h2>Check a table before combining it.</h2>
+          <p>
+            Paste labeled and auxiliary values, inspect stratum means, and
+            calculate this scalar two-step estimator. Nothing is uploaded. A
+            numerical result cannot establish that your generation routes are
+            compatible.
+          </p>
+        </div>
+        <details id="desk">
+          <summary>Open the CSV workbench</summary>
+          <div class="workbench-grid">
+            <div>
+              <label for="csv"
+                >Plain CSV, header S,Y,B,A · at most 5,000 rows</label
+              ><textarea
+                id="csv"
+                rows="9"
+                spellcheck="false"
+                placeholder="S,Y,B,A&#10;1,1.2,0.7,0.6&#10;0,,0.2,1.1"
+              ></textarea>
+              <p class="small">
+                S is 1 for labeled rows, 0 otherwise. Y is required only when
+                S=1. B and A are numeric auxiliary values. No quoted fields or
+                expressions.
+              </p>
+              <div class="actions">
+                <button id="example">Load authored example</button
+                ><button id="calculate" class="primary">
+                  Calculate locally</button
+                ><button id="clear">Clear table</button>
+              </div>
+            </div>
+            <div>
+              <label for="labeled-route"
+                >Labeled generation route, for your memo</label
+              ><input id="labeled-route" value="original" /><label
+                for="unlabeled-route"
+                >Unlabeled generation route</label
+              ><input id="unlabeled-route" value="shifted" />
+              <div id="audit-result" role="status">
+                No table calculated. Loading an example does not calculate it.
+              </div>
+              <button id="export-audit" disabled>Export review memo</button>
+              <p class="small">
+                Route names are owner-entered metadata. Matching strings do not
+                prove equal populations. The interval assumes valid moments and
+                adequate sample size.
+              </p>
+            </div>
+          </div>
+        </details>
+      </section>
+      <section id="method">
+        <p class="eyebrow">03 / Evidence, not a guarantee</p>
+        <h2>What the comparison can tell us.</h2>
+        <details>
+          <summary>What this extends, and what it does not</summary>
+          <p>
+            Byun, Gupta, Lipton, Childers and Wilder propose augmented GMM for
+            inference using imperfect synthetic data. This is an independently
+            authored mean-estimation special case of their final equations 1–5.
+            The synthetic channel here is Gaussian, not generated text. The
+            route mismatch deliberately violates shared auxiliary moment
+            compatibility; it is not proof of a flaw in the paper’s empirical
+            results.
+          </p>
+          <p>
+            The final paper already discusses asymptotic guarantees and
+            extreme-low-data coverage. Neither warning is a novel finding here.
+            The practical addition is a source-linked compatibility desk and a
+            fully checked, analytically explained route diagnostic.
+          </p>
+        </details>
+        <details>
+          <summary>Protocol, inference and fresh reproduction</summary>
+          <p id="reproduction"></p>
+          <p>
+            First-step identity weight; second-step inverse uncentered residual
+            second moment. No ridge, pseudoinverse or tuned weight. Nominal
+            intervals use the correctly specified optimal-weight expression; the
+            deliberately mismatched arm has no validity guarantee. Fixed counts
+            use 10% labeled rows. Paired Monte Carlo intervals describe only the
+            registered simulation design.
+          </p>
+          <p id="primary-result"></p>
+        </details>
+        <details>
+          <summary>Sources, code and limitations</summary>
+          <p>
+            <a
+              href="https://papers.nips.cc/paper_files/paper/2025/hash/ede6376c80b38796c688a77dce9fb227-Abstract-Conference.html"
+              >Valid Inference with Imperfect Synthetic Data — NeurIPS 2025</a
+            >
+            ·
+            <a href="https://github.com/Harsh23Kashyap/moment-compass"
+              >Protocol, code and all saved evidence</a
+            >
+            · <a href="https://www.zacharylipton.com/">Zachary Lipton</a>
+          </p>
+          <p>
+            The full 40-page final was read. Supplementary code is stated to
+            exist, but OpenReview access was blocked; no author implementation
+            was acquired. This project does not reproduce the paper’s four
+            social-science datasets, original models or benchmark scores.
+            Common-route generation cost is unmeasured. Browser CSV calculations
+            are descriptive and retain the original estimator’s assumptions.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      Harsh Kashyap · Independent study. No affiliation or endorsement implied.
+    </footer>
+    <dialog id="note-dialog" aria-labelledby="note-heading">
+      <form method="dialog">
+        <h2 id="note-heading">Keep a review note</h2>
+        <p id="note-context"></p>
+        <label for="note">Observation or next check</label
+        ><textarea id="note" rows="5"></textarea>
+        <div class="actions">
+          <button value="cancel">Cancel</button
+          ><button id="save-note" value="save">Save locally</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
