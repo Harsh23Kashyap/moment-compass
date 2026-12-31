@@ -6,17 +6,17 @@ A source-linked GMM study and a browser-local workbench for checking how generat
 
 ## What the study shows
 
-18 authored Gaussian scenarios ×1,000 trials ×5 estimators. The target mean is1. A deliberately label-dependent synthetic route shifts only unlabeled records, making two auxiliary moment blocks incompatible. The common-route arm removes that deliberate mismatch.
+18 authored Gaussian scenarios × 1,000 trials × 5 estimators. The target mean is 1. A deliberately label-dependent synthetic route shifts only unlabeled records, making two auxiliary moment blocks incompatible. The common-route arm removes that deliberate mismatch.
 
-With correlation .8 and shift .5, the analytic two-step target is1.264977; with shift 1 it is1.347083. More rows do not remove that population bias. The aligned-vs-mismatched paired coverage difference averages+41.7167 percentage points over twelve shifted scenarios, with fixed-design Monte Carlo 95% interval[40.9178,42.5155]. This is not a generalization interval or improvement over a valid competing estimator.
+With correlation .8 and shift .5, the analytic two-step target is 1.264977. With shift 1 it is 1.347083. More rows do not remove that population bias. The aligned-vs-mismatched paired coverage difference averages +41.7167 percentage points over twelve shifted scenarios, with fixed-design Monte Carlo 95% interval [40.9178, 42.5155]. This is not a generalization interval or improvement over a valid competing estimator.
 
-The controls matter: aligned coverage is only 91.8%/92.8% in the two n=32 settings, despite nominal95%. Proxy-only has lower RMSE than adding uninformative synthetic data in all three sample sizes. The known-covariance control uses privileged population information and is labeled oracle. All five arms and eighteen scenarios remain available.
+The controls matter: aligned coverage is only 91.8%/92.8% in the two n=32 settings, despite nominal 95%. Proxy-only has lower RMSE than adding uninformative synthetic data in all three sample sizes. The known-covariance control uses privileged population information and is labeled oracle. All five arms and eighteen scenarios remain available.
 
 ## The useful application
 
 The website provides segmented scenario selection, coverage plots, actual per-trial intervals, a finite 20-trial replay, notes and source-bound exports. Its CSV workbench calculates the actual scalar two-step estimator locally, shows labeled/unlabeled auxiliary means, records owner-entered generation routes and exports a review memo. It does not send data anywhere or certify compatibility/coverage. Matching route strings do not prove matching populations.
 
-CSV schema: `S,Y,B,A`. S is0/1; Y may be blank for unlabeled rows. Plain finite numeric fields only, at most 5,000 rows. Malformed/singular/ill-conditioned inputs stop without a numerical fallback. Changes invalidate stale exports.
+CSV schema: `S,Y,B,A`. Use 0 or 1 for S. Leave Y blank for unlabeled rows. Plain finite numeric fields only, at most 5,000 rows. Malformed/singular/ill-conditioned inputs stop without a numerical fallback. Changes invalidate stale exports.
 
 ## Reproduce and verify
 
