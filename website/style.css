@@ -576,3 +576,17 @@ summary {
 button[aria-pressed="true"] {
   transition: none;
 }
+
+@media (max-width: 480px) {
+  header, header nav { flex-wrap: wrap; }
+  header a { min-width: 0; overflow-wrap: anywhere; }
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  .opening > div { min-width: 0; }
+}
+
+@media (max-width: 480px) {
+  header { align-items: flex-start; }
+  .brand { display: block; white-space: normal; max-width: 100%; }
+  header nav { min-width: 0; }
+  header nav > *, main :is(button, summary) { overflow-wrap: anywhere; }
+}
