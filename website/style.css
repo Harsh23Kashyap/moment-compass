@@ -165,9 +165,34 @@ h3 {
   font-size: 1.15rem;
   max-width: 630px;
 }
-#finding {
+.opening-finding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin: 24px 0 16px;
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+}
+.opening-finding strong {
   color: var(--accent);
-  max-width: 600px;
+  font: 2rem/1.1 Georgia, serif;
+  white-space: nowrap;
+}
+.opening-finding span {
+  flex: 1 1 220px;
+  font-size: 0.92rem;
+}
+.opening-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  align-items: center;
+}
+.opening-actions .opening-primary {
+  border: 1px solid currentColor;
+  padding-inline: 14px;
+  text-decoration: none;
 }
 .action {
   display: inline-flex;
@@ -410,7 +435,7 @@ footer {
   }
   .opening {
     grid-template-columns: 1fr;
-    padding-block: 40px;
+    padding-block: 28px;
   }
   .route-drawing {
     max-width: 310px;

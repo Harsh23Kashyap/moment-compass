@@ -325,8 +325,13 @@ async function init() {
     if (p.has("delta") && [0, 0.5, 1].includes(Number(p.get("delta"))))
       delta = Number(p.get("delta"));
     trial = Math.max(0, Math.min(999, Math.floor(Number(p.get("trial")) || 0)));
-    $("finding").textContent =
-      "In the correlated, shifted cases, more rows made a biased answer more certain. Alignment removed that population bias here; it did not guarantee small-sample coverage.";
+    const gain = study.summary.primary_mean_paired_coverage_gain_pp;
+    const findingAmount = document.createElement("strong");
+    findingAmount.textContent = `+${f(gain, 1)} pp`;
+    const findingContext = document.createElement("span");
+    findingContext.textContent =
+      "Mean coverage gain from aligning the routes across 12 shifted simulations, against deliberately incompatible generation.";
+    $("finding").replaceChildren(findingAmount, findingContext);
     $("reproduction").textContent =
       "18,000 scenario-trials and 90,000 estimates per collection. Both independent checks passed. Four scientific artifacts were byte-identical in a fresh run; frozen inputs and analysis stayed unchanged.";
     const s = study.summary;
