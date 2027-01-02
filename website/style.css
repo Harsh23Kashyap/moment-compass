@@ -619,3 +619,7 @@ button[aria-pressed="true"] {
 @media (max-width: 600px) {
   #trial { min-height: 32px; }
 }
+
+@media (max-width: 48rem) {
+  .route-drawing svg text { display: none; }
+}
