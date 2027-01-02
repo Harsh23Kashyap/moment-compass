@@ -590,3 +590,7 @@ button[aria-pressed="true"] {
   header nav { min-width: 0; }
   header nav > *, main :is(button, summary) { overflow-wrap: anywhere; }
 }
+
+@media (max-width: 600px) {
+  #trial { min-height: 32px; }
+}
