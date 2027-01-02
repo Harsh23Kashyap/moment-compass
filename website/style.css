@@ -623,3 +623,5 @@ button[aria-pressed="true"] {
 @media (max-width: 48rem) {
   .route-drawing svg text { display: none; }
 }
+
+.route-drawing figcaption { font-size: max(14px, 0.875rem); }
